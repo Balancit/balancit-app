@@ -1,5 +1,5 @@
 {
-  "name": "balancit-app",
+  "name": "rsbuild-react-ts",
   "version": "1.0.0",
   "private": true,
   "type": "module",
@@ -9,11 +9,25 @@
     "preview": "rsbuild preview"
   },
   "dependencies": {
+    "@tanstack/react-router": "^1.133.22",
+    "@tanstack/react-router-devtools": "^1.133.22",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"
   },
   "devDependencies": {
+    "@eslint/css": "^0.13.0",
+    "@eslint/js": "^9.38.0",
     "@rsbuild/core": "^1.5.14",
-    "@rsbuild/plugin-react": "^1.4.1"
+    "@rsbuild/plugin-react": "^1.4.1",
+    "@stylistic/eslint-plugin": "^5.5.0",
+    "@tanstack/router-plugin": "^1.133.22",
+    "@types/react": "^19.2.2",
+    "@types/react-dom": "^19.2.1",
+    "eslint": "^9.38.0",
+    "eslint-plugin-react": "^7.37.5",
+    "globals": "^16.4.0",
+    "jiti": "^2.6.1",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.46.2"
   }
 }
