@@ -1,21 +1,26 @@
 import css from "@eslint/css";
-import js from "@eslint/js";
 import stylistic from "@stylistic/eslint-plugin";
-import pluginReact from "eslint-plugin-react";
-import { defineConfig, globalIgnores } from "eslint/config";
-import globals from "globals";
+import react from "eslint-plugin-react";
+import { defineConfig } from "eslint/config";
 import tseslint from "typescript-eslint";
 
 export default defineConfig([
-  globalIgnores([".config/*"]),
   {
-    files: ["**/*.{js,mjs,cjs,ts,mts,cts,jsx,tsx}"],
-    plugins: { js, "@stylistic": stylistic },
-    extends: ["js/recommended"],
-    languageOptions: { globals: globals.browser, parser: tseslint.parser },
-  },
-  {
-    ...pluginReact.configs.flat.recommended,
+    ignores: ["**/*.gen.*", "**/*.yaml", "**/*.md", "**/*.json", "declares/**"],
+    files: ["**/*.{js,ts,jsx,tsx}"],
+    plugins: { "@stylistic": stylistic, "react": react },
+    languageOptions: {
+      parser: tseslint.parser,
+      ecmaVersion: 2023,
+      sourceType: "module",
+      globals: {
+        window: "readonly",
+        document: "readonly",
+        navigator: "readonly",
+        Atomics: "readonly",
+        SharedArrayBuffer: "readonly",
+      },
+    },
     rules: {
       "react/react-in-jsx-scope": "off",
       "react/jsx-newline": ["error", { prevent: false }],
@@ -40,6 +45,7 @@ export default defineConfig([
       "@stylistic/quotes": ["error", "double"],
     },
   },
+  // TODO: Update when we have a CSS linting ruleset.
   {
     files: ["**/*.css"],
     plugins: { css },

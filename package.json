@@ -6,11 +6,12 @@
   "scripts": {
     "build": "rsbuild build",
     "dev": "rsbuild dev --open",
-    "preview": "rsbuild preview"
+    "preview": "rsbuild preview",
+    "check": "eslint .",
+    "lint": "eslint . --fix"
   },
   "dependencies": {
     "@tanstack/react-router": "^1.133.22",
-    "@tanstack/react-router-devtools": "^1.133.22",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"
   },
@@ -20,6 +21,7 @@
     "@rsbuild/core": "^1.5.14",
     "@rsbuild/plugin-react": "^1.4.1",
     "@stylistic/eslint-plugin": "^5.5.0",
+    "@tanstack/react-router-devtools": "^1.133.27",
     "@tanstack/router-plugin": "^1.133.22",
     "@types/react": "^19.2.2",
     "@types/react-dom": "^19.2.1",
